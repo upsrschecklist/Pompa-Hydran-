@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengecekan Hydrant Harian - RS Hermina Solo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9ebea; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 680px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
+        
+        .app-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #fadbd8;
+        }
+        .app-header h2 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: #922b21;
+            margin: 0 0 5px 0;
+            font-weight: 600;
+        }
+        .app-header h1 {
+            font-size: 22px;
+            color: #641e16;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+        .status-koneksi { 
+            display: inline-block;
+            background: #eafaf1; 
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px; 
+            color: #27ae60; 
+            font-weight: 600; 
+            border: 1px solid #d4efdf;
+        }
+        
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; font-size: 14px;}
+        input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, input[type="file"], textarea { 
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; font-family: inherit;
+        }
+        .row-group { display: flex; gap: 10px; }
+        .row-group > div { flex: 1; }
+
+        .photo-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .photo-option-btn {
+            flex: 1;
+            padding: 8px;
+            background: #fdedec;
+            border: 1px solid #f5b7b1;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #78281f;
+            cursor: pointer;
+            margin-top: 0;
+        }
+        .photo-option-btn.active {
+            background: #78281f;
+            color: white;
+            border-color: #641e16;
+        }
+
+        .pompa-detail-box { background: #fdedec; padding: 15px; border-radius: 8px; border: 1px solid #f5b7b1; margin-bottom: 15px; }
+        .pompa-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #fadbd8; }
+        .pompa-name { font-weight: bold; width: 110px; color: #78281f; font-size: 13px; }
+        .pompa-row select { flex: 1; padding: 8px; font-size: 13px; }
+
+        .diesel-subbox { background: #fbebee; padding: 10px; border-radius: 6px; border: 1px dashed #f5b7b1; margin-top: 10px; }
+        .diesel-title { font-weight: bold; color: #78281f; font-size: 13px; margin-bottom: 8px; border-bottom: 1px solid #f5b7b1; padding-bottom: 3px; }
+        .diesel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+        button { width: 100%; padding: 12px; background: #c0392b; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        button:hover { background: #a93226; }
+        button:disabled { background: #95a5a6; cursor: not-allowed; }
+        
+        .action-box { background: #fbebee; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #f5b7b1; margin-top: 30px;}
+        .btn-pdf { background: #78281f; margin-top: 10px;}
+        .btn-pdf:hover { background: #641e16; }
+
+        .rekap-bulan-box { background: #fdedec; border: 1px solid #f5b7b1; padding: 15px; border-radius: 8px; margin-bottom: 25px; text-align: center; }
+        .rekap-bulan-box h4 { margin-top: 0; margin-bottom: 8px; color: #78281f; }
+        .rekap-angka { font-size: 24px; font-weight: bold; color: #c0392b; }
+
+        .history-card { border: 1px solid #ddd; padding: 12px; border-radius: 5px; margin-bottom: 10px; background: #fafafa; font-size: 13px;}
+        .history-card img { max-width: 100%; height: auto; border-radius: 5px; margin-top: 10px; max-height: 200px; object-fit: contain;}
+        .history-header { display: flex; justify-content: space-between; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; color: #c0392b; font-size: 14px;}
+        .loading-text { text-align: center; color: #7f8c8d; font-style: italic; }
+
+        #printArea { display: none; }
+        
+        /* 🖨️ PENGATURAN CETAK PDF TABEL FORMAL SEMPURNA (LANDSCAPE 1 HALAMAN) */
+        @media print {
+            body { 
+                background: white; 
+                padding: 0; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container { display: none; } 
+            
+            #printArea { 
+                display: block; 
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                color: #222222;
+                width: 100% !important;
+            }
+            
+            #printArea h2 { 
+                text-align: center; 
+                color: #641e16 !important; 
+                margin: 0 0 2px 0; 
+                font-size: 13px; 
+                font-weight: 700;
+                letter-spacing: 0.5px; 
+            }
+            #printSubtitle { 
+                text-align: center; 
+                font-style: italic; 
+                color: #555555 !important; 
+                margin: 0 0 4px 0; 
+                font-size: 9.5px; 
+            }
+            
+            /* MEMPERBAIKI GARIS TABEL AGAR SOLID DAN RAPI SEMPURNA TANPA PECAH */
+            #printArea table { 
+                width: 100% !important; 
+                border-collapse: collapse !important; 
+                border-spacing: 0 !important;
+                border: 1px solid #641e16 !important;
+                margin-top: 2px;
+            }
+            #printArea th { 
+                background-color: #78281f !important; 
+                color: #ffffff !important; 
+                padding: 4px 2px; 
+                font-size: 8px; 
+                text-transform: uppercase; 
+                border: 1px solid #641e16 !important; 
+                text-align: center;
+                font-weight: bold;
+                line-height: 1.2;
+            }
+            #printArea td { 
+                padding: 2px 2px; 
+                font-size: 7.5px; 
+                text-align: center; 
+                border: 1px solid #a6acaf !important; /* Garis abu-abu solid profesional */
+                vertical-align: middle;
+                line-height: 1.2;
+            }
+            #printArea tbody tr:nth-child(even) { 
+                background-color: #fcf3cf !important; /* Warna selang-seling lembut */
+            }
+
+            #printArea img { 
+                max-height: 20px; 
+                max-width: 100%;
+                object-fit: contain; 
+                display: block;
+                margin: auto;
+            }
+
+            @page { 
+                size: A4 landscape; 
+                margin: 5mm; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="app-header">
+        <h2>RS Hermina Solo</h2>
+        <h1>Pengecekan Sistem Hydrant Harian</h1>
+        <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
+    </div>
+
+    <form id="formHydrant">
+        <div class="row-group">
+            <div class="form-group">
+                <label>Tanggal Pemeriksaan</label>
+                <input type="date" id="tanggal" required onchange="renderHistory()">
+            </div>
+            <div class="form-group">
+                <label>Jam Pemeriksaan</label>
+                <input type="time" id="jam" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Nama Teknisi (Petugas)</label>
+            <input type="text" id="teknisi" placeholder="Masukkan nama Anda..." required>
+        </div>
+
+        <div class="form-group">
+            <label>Posisi Panel & Kondisi Pompa Hydrant:</label>
+            <div class="pompa-detail-box">
+                <div class="pompa-row">
+                    <span class="pompa-name">Pompa Jockey</span>
+                    <select id="panelJockey">
+                        <option value="Auto">Panel: Auto</option>
+                        <option value="Manual">Panel: Manual</option>
+                    </select>
+                </div>
+                <div class="pompa-row">
+                    <span class="pompa-name">Pompa Elektrik</span>
+                    <select id="panelElektrik">
+                        <option value="Auto">Panel: Auto</option>
+                        <option value="Manual">Panel: Manual</option>
+                    </select>
+                </div>
+                <div class="pompa-row" style="flex-direction: column; align-items: stretch;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <span class="pompa-name">Pompa Diesel</span>
+                        <select id="panelDiesel" style="flex:1;">
+                            <option value="Auto">Panel: Auto</option>
+                            <option value="Manual">Panel: Manual</option>
+                        </select>
+                    </div>
+                    
+                    <div class="diesel-subbox">
+                        <div class="diesel-title">🔍 Pemeriksaan Tambahan Pompa Diesel</div>
+                        <div class="diesel-grid">
+                            <div>
+                                <label style="font-size:12px; margin-bottom:2px;">BBM</label>
+                                <select id="dieselBbm" style="padding:6px; font-size:12px;">
+                                    <option value="Cukup">Cukup</option>
+                                    <option value="Kurang">Kurang</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:12px; margin-bottom:2px;">Aki (Battery) >24v</label>
+                                <select id="dieselAki" style="padding:6px; font-size:12px;">
+                                    <option value="Baik">Baik</option>
+                                    <option value="Kurang / Drop">Kurang / Drop</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:12px; margin-bottom:2px;">Oli Mesin</label>
+                                <select id="dieselOli" style="padding:6px; font-size:12px;">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Kurang">Kurang</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size:12px; margin-bottom:2px;">Air Radiator</label>
+                                <select id="dieselRadiator" style="padding:6px; font-size:12px;">
+                                    <option value="Penuh">Penuh</option>
+                                    <option value="Kurang">Kurang</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row-group">
+            <div class="form-group">
+                <label>Tekanan Air Stanby (Bar)</label>
+                <input type="number" step="0.1" id="tekananAir" placeholder="Contoh: 8" required>
+            </div>
+            <div class="form-group">
+                <label>Posisi Kran</label>
+                <select id="posisiKran" required>
+                    <option value="Normal Terbuka">Normal Terbuka</option>
+                    <option value="Tertutup">Tertutup</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Kondisi Torn (Tandon Air)</label>
+            <select id="kondisiTorn" required>
+                <option value="Penuh">Penuh</option>
+                <option value="Berkurang">Berkurang</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Keterangan / Kendala (Opsional)</label>
+            <textarea id="keterangan" rows="2" placeholder="Tuliskan kendala jika ada..."></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Bukti Foto Pengecekan</label>
+            <div class="photo-options">
+                <div class="photo-option-btn active" id="btnModeKamera" onclick="setPhotoSource('kamera')">📸 Ambil Foto Langsung</div>
+                <div class="photo-option-btn" id="btnModeGaleri" onclick="setPhotoSource('galeri')">📁 Pilih dari Galeri</div>
+            </div>
+            <input type="file" id="foto" accept="image/*" capture="environment" required>
+        </div>
+        
+        <button type="submit" id="btnSubmit">🚀 Simpan Data Pengecekan Hydrant</button>
+    </form>
+
+    <div class="action-box">
+        <label>Unduh Laporan PDF Bulanan Hydrant</label>
+        <input type="month" id="filterBulan" onchange="renderHistory()">
+        <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF Bulanan</button>
+    </div>
+    
+    <h3 style="color: #78281f; text-align: center; margin-top: 30px;">Riwayat Pengecekan Hydrant</h3>
+    <div id="historyContainer">
+        <p class="loading-text">Sedang memuat data riwayat...</p>
+    </div>
+</div>
+
+<div id="printArea">
+    <h2>RS HERMINA SOLO</h2>
+    <h2>LAPORAN PEMERIKSAAN SISTEM HYDRANT</h2>
+    <p id="printSubtitle">Bulan: -</p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 11%;">Tgl & Jam</th>
+                <th style="width: 10%;">Teknisi</th>
+                <th style="width: 6%;">Jockey</th>
+                <th style="width: 6%;">Elektrik</th>
+                <th style="width: 27%;">Diesel (Panel / BBM / Aki / Oli / Rad)</th>
+                <th style="width: 7%;">Tekanan</th>
+                <th style="width: 8%;">Kran</th>
+                <th style="width: 7%;">Torn</th>
+                <th style="width: 10%;">Ket</th>
+                <th style="width: 8%;">Foto</th>
+            </tr>
+        </thead>
+        <tbody id="printTableBody"></tbody>
+    </table>
+</div>
+
+<script>
+    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby4leKbJqwcyzXleS0fBLgDC2iM1KoTF_BQCFHQnlgcHXpFNZ7l3LDkbop2y_QmTQXP/exec";
+    
+    let globalData = [];
+
+    document.getElementById('tanggal').valueAsDate = new Date();
+    const now = new Date();
+    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+
+    function setPhotoSource(mode) {
+        const inputFoto = document.getElementById('foto');
+        const btnKamera = document.getElementById('btnModeKamera');
+        const btnGaleri = document.getElementById('btnModeGaleri');
+
+        if (mode === 'kamera') {
+            inputFoto.setAttribute('capture', 'environment');
+            btnKamera.classList.add('active');
+            btnGaleri.classList.remove('active');
+        } else {
+            inputFoto.removeAttribute('capture');
+            btnGaleri.classList.add('active');
+            btnKamera.classList.remove('active');
+        }
+    }
+
+    function formatTglSimpel(tglDb) {
+        if (!tglDb) return "-";
+        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
+        if (tglDb.includes('-')) {
+            const parts = tglDb.split('-');
+            if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+        return tglDb;
+    }
+
+    function formatJamSimpel(jamDb) {
+        if (!jamDb) return "-";
+        if (jamDb.includes('T') || jamDb.includes('1899')) {
+            const dateObj = new Date(jamDb);
+            return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
+        }
+        if (jamDb.split(':').length === 3) {
+            const parts = jamDb.split(':');
+            return `${parts[0]}:${parts[1]}`;
+        }
+        return jamDb;
+    }
+
+    function getBase64Image(file, callback) {
+        if (!file) return callback("");
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 300; 
+                canvas.height = (img.height / img.width) * 300;
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL('image/jpeg', 0.5));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadDataFromServer() {
+        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
+            document.getElementById('statusInfo').style.color = "red";
+            return;
+        }
+
+        fetch(URL_GOOGLE_SCRIPT)
+            .then(response => response.json())
+            .then(data => {
+                globalData = data;
+                renderHistory();
+                document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
+            })
+            .catch(error => {
+                document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
+                document.getElementById('statusInfo').style.color = "red";
+            });
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('historyContainer');
+        container.innerHTML = '';
+        
+        let selectedBulan = document.getElementById('filterBulan').value;
+        
+        let dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(selectedBulan));
+        let totalDicekBulanIni = dataBulanIni.length;
+
+        let [thnBulan, blnAngka] = selectedBulan.split('-');
+        let namaBlnPilih = new Date(thnBulan, blnAngka - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+
+        container.innerHTML += `
+            <div class="rekap-bulan-box">
+                <h4>📊 Catatan Pengecekan Bulan ${namaBlnPilih}</h4>
+                <div>Sudah dicek sebanyak:</div>
+                <div class="rekap-angka">${totalDicekBulanIni} Kali</div>
+            </div>
+        `;
+
+        if(dataBulanIni.length === 0) {
+            container.innerHTML += `<p class="loading-text" style="color: #c0392b;">Belum ada riwayat pengecekan hydrant pada bulan ${namaBlnPilih}.</p>`;
+            return;
+        }
+
+        let sortedData = [...dataBulanIni];
+        sortedData.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+        
+        sortedData.forEach(item => {
+            let tglSimpel = formatTglSimpel(item.tanggal);
+            let jamSimpel = formatJamSimpel(item.jam);
+
+            container.innerHTML += `
+                <div class="history-card">
+                    <div class="history-header">
+                        <span>Sistem Hydrant</span>
+                        <span style="font-weight:normal; font-size:12px; color:#555;">${tglSimpel} - ${jamSimpel} WIB</span>
+                    </div>
+                    <div style="font-size: 12px; color: #78281f; margin-bottom: 5px;">👨‍🔧 Teknisi: <b>${item.teknisi || '-'}</b></div>
+                    <div style="display: grid; grid-template-columns: 1fr; gap:4px; background:#fdedec; padding:6px; border-radius:4px; font-size:12px; margin-bottom:5px;">
+                        <div><strong>Jockey:</strong> ${item.panelJockey} | <strong>Elektrik:</strong> ${item.panelElektrik}</div>
+                        <div><strong>Diesel:</strong> Panel: ${item.panelDiesel} | BBM: ${item.dieselBbm || '-'} | Aki: ${item.dieselAki || '-'} | Oli: ${item.dieselOli || '-'} | Rad: ${item.dieselRadiator || '-'}</div>
+                    </div>
+                    <div style="font-size: 12px; margin-bottom: 4px;">
+                        <strong>Tekanan:</strong> ${item.tekananAir} Bar | <strong>Kran:</strong> ${item.posisiKran} | <strong>Torn:</strong> ${item.kondisiTorn}
+                    </div>
+                    ${item.keterangan ? `<div style="color: #c0392b; background: #fadbd8; padding: 5px; border-radius: 4px; margin-top: 5px; font-weight: 500;">Ket: ${item.keterangan}</div>` : ''}
+                    ${item.foto ? `<img src="${item.foto}" alt="Foto Hydrant">` : ''}
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById('formHydrant').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const btn = document.getElementById('btnSubmit');
+        btn.innerText = "⏳ Sedang mengirim...";
+        btn.disabled = true;
+
+        const file = document.getElementById('foto').files[0];
+        getBase64Image(file, function(base64Foto) {
+            const data = {
+                tanggal: document.getElementById('tanggal').value,
+                jam: document.getElementById('jam').value,
+                teknisi: document.getElementById('teknisi').value,
+                panelJockey: document.getElementById('panelJockey').value,
+                panelElektrik: document.getElementById('panelElektrik').value,
+                panelDiesel: document.getElementById('panelDiesel').value,
+                dieselBbm: document.getElementById('dieselBbm').value,
+                dieselAki: document.getElementById('dieselAki').value,
+                dieselOli: document.getElementById('dieselOli').value,
+                dieselRadiator: document.getElementById('dieselRadiator').value,
+                tekananAir: document.getElementById('tekananAir').value,
+                posisiKran: document.getElementById('posisiKran').value,
+                kondisiTorn: document.getElementById('kondisiTorn').value,
+                keterangan: document.getElementById('keterangan').value,
+                foto: base64Foto
+            };
+
+            fetch(URL_GOOGLE_SCRIPT, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                alert('Berhasil! Data Pengecekan Hydrant tersimpan.');
+                document.getElementById('formHydrant').reset();
+                document.getElementById('tanggal').valueAsDate = new Date();
+                setPhotoSource('kamera');
+                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant";
+                btn.disabled = false;
+                
+                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
+                setTimeout(loadDataFromServer, 2000); 
+            })
+            .catch(error => {
+                alert('Gagal mengirim data. Pastikan ada sinyal internet.');
+                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant";
+                btn.disabled = false;
+            });
+        });
+    });
+
+    function printPDF() {
+        const filterBulan = document.getElementById('filterBulan').value; 
+        if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
+        
+        const [tahun, bulan] = filterBulan.split('-');
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        
+        const jumlahHariDalamBulan = new Date(tahun, bulan, 0).getDate();
+        let filteredData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
+        
+        document.getElementById('printSubtitle').innerText = `Periode Bulan: ${namaBulan}`;
+
+        const tbody = document.getElementById('printTableBody');
+        tbody.innerHTML = '';
+
+        for (let hari = 1; hari <= jumlahHariDalamBulan; hari++) {
+            let hariStr = hari.toString().padStart(2, '0');
+            
+            let tanggalDatabase = `${tahun}-${bulan}-${hariStr}`;
+            let tanggalTampil = `${hariStr}/${bulan}/${tahun}`;
+            
+            let dataHariIni = filteredData.filter(item => item.tanggal.startsWith(tanggalDatabase));
+            
+            if (dataHariIni.length > 0) {
+                dataHariIni.forEach(item => {
+                    let jamSimpel = formatJamSimpel(item.jam);
+                    let dieselInfo = `Panel:${item.panelDiesel || '-'} | BBM:${item.dieselBbm || '-'} | Aki:${item.dieselAki || '-'} | Oli:${item.dieselOli || '-'} | Rad:${item.dieselRadiator || '-'}`;
+                    let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
+                    
+                    let row = `
+                        <tr>
+                            <td>${tanggalTampil}<br>${jamSimpel}</td>
+                            <td>${item.teknisi || '-'}</td>
+                            <td>${item.panelJockey}</td>
+                            <td>${item.panelElektrik}</td>
+                            <td style="font-size: 7.5px; text-align: left; padding-left: 4px;">${dieselInfo}</td>
+                            <td>${item.tekananAir} Bar</td>
+                            <td>${item.posisiKran}</td>
+                            <td>${item.kondisiTorn}</td>
+                            <td>${item.keterangan || '-'}</td>
+                            <td>${imgTag}</td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } else {
+                let row = `
+                    <tr>
+                        <td>${tanggalTampil}</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+        }
+
+        window.print();
+    }
+
+    window.onload = loadDataFromServer;
+</script>
+</body>
+</html>
