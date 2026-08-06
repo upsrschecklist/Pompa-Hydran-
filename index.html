@@ -132,7 +132,6 @@
                 font-size: 9.5px; 
             }
             
-            /* MEMPERBAIKI GARIS TABEL AGAR SOLID DAN RAPI SEMPURNA TANPA PECAH */
             #printArea table { 
                 width: 100% !important; 
                 border-collapse: collapse !important; 
@@ -155,12 +154,12 @@
                 padding: 2px 2px; 
                 font-size: 7.5px; 
                 text-align: center; 
-                border: 1px solid #a6acaf !important; /* Garis abu-abu solid profesional */
+                border: 1px solid #a6acaf !important;
                 vertical-align: middle;
                 line-height: 1.2;
             }
             #printArea tbody tr:nth-child(even) { 
-                background-color: #fcf3cf !important; /* Warna selang-seling lembut */
+                background-color: #fcf3cf !important;
             }
 
             #printArea img { 
@@ -186,6 +185,9 @@
         <h1>Pengecekan Sistem Hydrant Harian</h1>
         <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
     </div>
+
+    <!-- BANNER PERINGATAN BATERAI DROP (HANYA MUNCUL JIKA RUSAK/DROP) -->
+    <div id="statusAkiBanner" style="display: none; padding: 12px; margin-bottom: 20px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);"></div>
 
     <form id="formHydrant">
         <div class="row-group">
@@ -342,7 +344,6 @@
 </div>
 
 <script>
-    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby4leKbJqwcyzXleS0fBLgDC2iM1KoTF_BQCFHQnlgcHXpFNZ7l3LDkbop2y_QmTQXP/exec";
     
     let globalData = [];
@@ -421,12 +422,38 @@
             .then(data => {
                 globalData = data;
                 renderHistory();
+                cekStatusAkiTerbaru();
                 document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
             })
             .catch(error => {
                 document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
                 document.getElementById('statusInfo').style.color = "red";
             });
+    }
+
+    // TAMPILKAN BANNER HANYA JIKA BATERAI/AKI BERSTATUS 'KURANG / DROP'
+    function cekStatusAkiTerbaru() {
+        if (!globalData || globalData.length === 0) return;
+        
+        let semuaDataSort = [...globalData].sort((a, b) => {
+            let dateA = new Date((a.tanggal || '1970-01-01') + 'T' + (a.jam || '00:00'));
+            let dateB = new Date((b.tanggal || '1970-01-01') + 'T' + (b.jam || '00:00'));
+            return dateB - dateA;
+        });
+        
+        let dataTerbaru = semuaDataSort[0];
+        let banner = document.getElementById('statusAkiBanner');
+        
+        if (dataTerbaru.dieselAki === 'Kurang / Drop') {
+            banner.style.display = 'block';
+            banner.style.backgroundColor = '#fadbd8';
+            banner.style.color = '#c0392b';
+            banner.style.border = '2px solid #e74c3c';
+            banner.innerHTML = '⚠️ PERINGATAN: STATUS BATERAI (AKI) SAAT INI DROP / RUSAK!<br><span style="font-size:12px; font-weight:normal;">Harap segera lakukan perbaikan/penggantian.</span>';
+        } else {
+            // Sembunyikan banner jika aki sudah Baik
+            banner.style.display = 'none';
+        }
     }
 
     function renderHistory() {
@@ -461,6 +488,23 @@
             let tglSimpel = formatTglSimpel(item.tanggal);
             let jamSimpel = formatJamSimpel(item.jam);
 
+            // HIGHLIGHT WARNA PADA ITEM DIESEL AKI
+            let akiStyle = "";
+            if (item.dieselAki === 'Kurang / Drop') {
+                akiStyle = "color: #c0392b; font-weight: bold; background: #fadbd8; padding: 2px 5px; border-radius: 4px;";
+            } else if (item.dieselAki === 'Baik') {
+                akiStyle = "color: #27ae60; font-weight: bold; background: #d5f5e3; padding: 2px 5px; border-radius: 4px;";
+            }
+            let akiText = item.dieselAki ? `<span style="${akiStyle}">${item.dieselAki}</span>` : '-';
+
+            // WARNA BOX KETERANGAN (Ket:): HIJAU JIKA AKI BAIK, MERAH JIKA AKI DROP
+            let ketBoxStyle = "color: #c0392b; background: #fadbd8;"; // Default Merah
+            if (item.dieselAki === 'Baik') {
+                ketBoxStyle = "color: #1e8449; background: #d5f5e3; border: 1px solid #a9dfbf;"; // Hijau
+            } else if (item.dieselAki === 'Kurang / Drop') {
+                ketBoxStyle = "color: #c0392b; background: #fadbd8; border: 1px solid #f5b7b1;"; // Merah
+            }
+
             container.innerHTML += `
                 <div class="history-card">
                     <div class="history-header">
@@ -470,12 +514,12 @@
                     <div style="font-size: 12px; color: #78281f; margin-bottom: 5px;">👨‍🔧 Teknisi: <b>${item.teknisi || '-'}</b></div>
                     <div style="display: grid; grid-template-columns: 1fr; gap:4px; background:#fdedec; padding:6px; border-radius:4px; font-size:12px; margin-bottom:5px;">
                         <div><strong>Jockey:</strong> ${item.panelJockey} | <strong>Elektrik:</strong> ${item.panelElektrik}</div>
-                        <div><strong>Diesel:</strong> Panel: ${item.panelDiesel} | BBM: ${item.dieselBbm || '-'} | Aki: ${item.dieselAki || '-'} | Oli: ${item.dieselOli || '-'} | Rad: ${item.dieselRadiator || '-'}</div>
+                        <div><strong>Diesel:</strong> Panel: ${item.panelDiesel} | BBM: ${item.dieselBbm || '-'} | Aki: ${akiText} | Oli: ${item.dieselOli || '-'} | Rad: ${item.dieselRadiator || '-'}</div>
                     </div>
                     <div style="font-size: 12px; margin-bottom: 4px;">
                         <strong>Tekanan:</strong> ${item.tekananAir} Bar | <strong>Kran:</strong> ${item.posisiKran} | <strong>Torn:</strong> ${item.kondisiTorn}
                     </div>
-                    ${item.keterangan ? `<div style="color: #c0392b; background: #fadbd8; padding: 5px; border-radius: 4px; margin-top: 5px; font-weight: 500;">Ket: ${item.keterangan}</div>` : ''}
+                    ${item.keterangan ? `<div style="${ketBoxStyle} padding: 5px; border-radius: 4px; margin-top: 5px; font-weight: 500;">Ket: ${item.keterangan}</div>` : ''}
                     ${item.foto ? `<img src="${item.foto}" alt="Foto Hydrant">` : ''}
                 </div>
             `;
@@ -559,7 +603,15 @@
             if (dataHariIni.length > 0) {
                 dataHariIni.forEach(item => {
                     let jamSimpel = formatJamSimpel(item.jam);
-                    let dieselInfo = `Panel:${item.panelDiesel || '-'} | BBM:${item.dieselBbm || '-'} | Aki:${item.dieselAki || '-'} | Oli:${item.dieselOli || '-'} | Rad:${item.dieselRadiator || '-'}`;
+                    
+                    let pdfAki = item.dieselAki || '-';
+                    if (item.dieselAki === 'Kurang / Drop') {
+                        pdfAki = `<span style="color: #c0392b; font-weight: bold;">${item.dieselAki}</span>`;
+                    } else if (item.dieselAki === 'Baik') {
+                        pdfAki = `<span style="color: #27ae60; font-weight: bold;">${item.dieselAki}</span>`;
+                    }
+
+                    let dieselInfo = `Panel:${item.panelDiesel || '-'} | BBM:${item.dieselBbm || '-'} | Aki:${pdfAki} | Oli:${item.dieselOli || '-'} | Rad:${item.dieselRadiator || '-'}`;
                     let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
                     
                     let row = `
