@@ -47,6 +47,7 @@
         .row-group { display: flex; gap: 10px; }
         .row-group > div { flex: 1; }
 
+        /* TAMPILAN TOMBOL FOTO SIMPEL & ELEGAN */
         .photo-options {
             display: flex;
             gap: 10px;
@@ -54,21 +55,20 @@
         }
         .photo-option-btn {
             flex: 1;
-            padding: 8px;
-            background: #fdedec;
-            border: 1px solid #f5b7b1;
-            border-radius: 5px;
+            padding: 12px 8px;
+            background: #78281f;
+            border: 1px solid #641e16;
+            border-radius: 6px;
             text-align: center;
             font-size: 13px;
             font-weight: bold;
-            color: #78281f;
+            color: white;
             cursor: pointer;
             margin-top: 0;
+            transition: background 0.2s;
         }
-        .photo-option-btn.active {
-            background: #78281f;
-            color: white;
-            border-color: #641e16;
+        .photo-option-btn:hover {
+            background: #641e16;
         }
 
         .pompa-detail-box { background: #fdedec; padding: 15px; border-radius: 8px; border: 1px solid #f5b7b1; margin-bottom: 15px; }
@@ -296,13 +296,24 @@
             <textarea id="keterangan" rows="2" placeholder="Tuliskan kendala jika ada..."></textarea>
         </div>
         
+        <!-- BAGIAN FOTO ELEGAN (INPUT BROWSER TERNIKMAT/TERSEMBUNYI) -->
         <div class="form-group">
             <label>Bukti Foto Pengecekan</label>
+            
+            <!-- Hidden inputs -->
+            <input type="file" id="inputKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
+            <input type="file" id="inputGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+            
             <div class="photo-options">
-                <div class="photo-option-btn active" id="btnModeKamera" onclick="setPhotoSource('kamera')">📸 Ambil Foto Langsung</div>
-                <div class="photo-option-btn" id="btnModeGaleri" onclick="setPhotoSource('galeri')">📁 Pilih dari Galeri</div>
+                <button type="button" class="photo-option-btn" onclick="document.getElementById('inputKamera').click()">📸 Ambil Foto Langsung</button>
+                <button type="button" class="photo-option-btn" onclick="document.getElementById('inputGaleri').click()">📁 Pilih dari Galeri</button>
             </div>
-            <input type="file" id="foto" accept="image/*" capture="environment" required>
+
+            <!-- Status Foto yang Dipilih -->
+            <div id="photoStatus" style="display: none; margin-top: 8px; padding: 10px; background: #eafaf1; border: 1px solid #27ae60; border-radius: 6px; font-size: 13px; color: #1e8449; align-items: center; justify-content: space-between;">
+                <span id="photoStatusText">✔️ Foto berhasil dipilih</span>
+                <span style="cursor: pointer; color: #c0392b; font-weight: bold; margin-left: 10px;" onclick="resetPhoto()">❌ Hapus Foto</span>
+            </div>
         </div>
         
         <button type="submit" id="btnSubmit">🚀 Simpan Data Pengecekan Hydrant</button>
@@ -347,26 +358,27 @@
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby4leKbJqwcyzXleS0fBLgDC2iM1KoTF_BQCFHQnlgcHXpFNZ7l3LDkbop2y_QmTQXP/exec";
     
     let globalData = [];
+    let activeSelectedFile = null; // Menyimpan file foto terpilih
 
     document.getElementById('tanggal').valueAsDate = new Date();
     const now = new Date();
     document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
     document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
 
-    function setPhotoSource(mode) {
-        const inputFoto = document.getElementById('foto');
-        const btnKamera = document.getElementById('btnModeKamera');
-        const btnGaleri = document.getElementById('btnModeGaleri');
-
-        if (mode === 'kamera') {
-            inputFoto.setAttribute('capture', 'environment');
-            btnKamera.classList.add('active');
-            btnGaleri.classList.remove('active');
-        } else {
-            inputFoto.removeAttribute('capture');
-            btnGaleri.classList.add('active');
-            btnKamera.classList.remove('active');
+    // FUNGSI PENANGANAN FOTO BARU
+    function handleFileSelect(input) {
+        if (input.files && input.files[0]) {
+            activeSelectedFile = input.files[0];
+            document.getElementById('photoStatusText').innerText = `✔️ Foto dipilih: ${activeSelectedFile.name}`;
+            document.getElementById('photoStatus').style.display = 'flex';
         }
+    }
+
+    function resetPhoto() {
+        activeSelectedFile = null;
+        document.getElementById('inputKamera').value = '';
+        document.getElementById('inputGaleri').value = '';
+        document.getElementById('photoStatus').style.display = 'none';
     }
 
     function formatTglSimpel(tglDb) {
@@ -431,7 +443,6 @@
             });
     }
 
-    // TAMPILKAN BANNER HANYA JIKA BATERAI/AKI BERSTATUS 'KURANG / DROP'
     function cekStatusAkiTerbaru() {
         if (!globalData || globalData.length === 0) return;
         
@@ -451,7 +462,6 @@
             banner.style.border = '2px solid #e74c3c';
             banner.innerHTML = '⚠️ PERINGATAN: STATUS BATERAI (AKI) SAAT INI DROP / RUSAK!<br><span style="font-size:12px; font-weight:normal;">Harap segera lakukan perbaikan/penggantian.</span>';
         } else {
-            // Sembunyikan banner jika aki sudah Baik
             banner.style.display = 'none';
         }
     }
@@ -488,7 +498,6 @@
             let tglSimpel = formatTglSimpel(item.tanggal);
             let jamSimpel = formatJamSimpel(item.jam);
 
-            // HIGHLIGHT WARNA PADA ITEM DIESEL AKI
             let akiStyle = "";
             if (item.dieselAki === 'Kurang / Drop') {
                 akiStyle = "color: #c0392b; font-weight: bold; background: #fadbd8; padding: 2px 5px; border-radius: 4px;";
@@ -497,12 +506,11 @@
             }
             let akiText = item.dieselAki ? `<span style="${akiStyle}">${item.dieselAki}</span>` : '-';
 
-            // WARNA BOX KETERANGAN (Ket:): HIJAU JIKA AKI BAIK, MERAH JIKA AKI DROP
-            let ketBoxStyle = "color: #c0392b; background: #fadbd8;"; // Default Merah
+            let ketBoxStyle = "color: #c0392b; background: #fadbd8;";
             if (item.dieselAki === 'Baik') {
-                ketBoxStyle = "color: #1e8449; background: #d5f5e3; border: 1px solid #a9dfbf;"; // Hijau
+                ketBoxStyle = "color: #1e8449; background: #d5f5e3; border: 1px solid #a9dfbf;";
             } else if (item.dieselAki === 'Kurang / Drop') {
-                ketBoxStyle = "color: #c0392b; background: #fadbd8; border: 1px solid #f5b7b1;"; // Merah
+                ketBoxStyle = "color: #c0392b; background: #fadbd8; border: 1px solid #f5b7b1;";
             }
 
             container.innerHTML += `
@@ -530,11 +538,16 @@
         e.preventDefault();
         
         const btn = document.getElementById('btnSubmit');
+        
+        if (!activeSelectedFile) {
+            alert('Harap masukkan bukti foto pengecekan terlebih dahulu!');
+            return;
+        }
+
         btn.innerText = "⏳ Sedang mengirim...";
         btn.disabled = true;
 
-        const file = document.getElementById('foto').files[0];
-        getBase64Image(file, function(base64Foto) {
+        getBase64Image(activeSelectedFile, function(base64Foto) {
             const data = {
                 tanggal: document.getElementById('tanggal').value,
                 jam: document.getElementById('jam').value,
@@ -562,7 +575,7 @@
                 alert('Berhasil! Data Pengecekan Hydrant tersimpan.');
                 document.getElementById('formHydrant').reset();
                 document.getElementById('tanggal').valueAsDate = new Date();
-                setPhotoSource('kamera');
+                resetPhoto();
                 btn.innerText = "🚀 Simpan Data Pengecekan Hydrant";
                 btn.disabled = false;
                 
