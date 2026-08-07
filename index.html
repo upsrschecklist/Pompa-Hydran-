@@ -8,68 +8,27 @@
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f9ebea; margin: 0; padding: 20px; color: #333; }
         .container { max-width: 680px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
         
-        .app-header {
-            text-align: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #fadbd8;
-        }
-        .app-header h2 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2.5px;
-            color: #922b21;
-            margin: 0 0 5px 0;
-            font-weight: 600;
-        }
-        .app-header h1 {
-            font-size: 22px;
-            color: #641e16;
-            margin: 0 0 10px 0;
-            font-weight: 700;
-        }
-        .status-koneksi { 
-            display: inline-block;
-            background: #eafaf1; 
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 11px; 
-            color: #27ae60; 
-            font-weight: 600; 
-            border: 1px solid #d4efdf;
-        }
+        .app-header { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px solid #fadbd8; }
+        .app-header h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 2.5px; color: #922b21; margin: 0 0 5px 0; font-weight: 600; }
+        .app-header h1 { font-size: 22px; color: #641e16; margin: 0 0 10px 0; font-weight: 700; }
+        .status-koneksi { display: inline-block; background: #eafaf1; padding: 4px 12px; border-radius: 20px; font-size: 11px; color: #27ae60; font-weight: 600; border: 1px solid #d4efdf; }
         
         .form-group { margin-bottom: 15px; }
         label { font-weight: bold; display: block; margin-bottom: 5px; font-size: 14px;}
         input[type="text"], input[type="date"], input[type="time"], input[type="number"], input[type="month"], select, input[type="file"], textarea { 
             width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 14px; font-family: inherit;
         }
+        
+        /* Tambahan untuk Custom Input Picker */
+        .custom-picker-input { background-color: #fdfaf7 !important; cursor: pointer; border: 1px solid #d1bfae !important; color: #4a3b32; font-weight: bold; }
+        .custom-picker-input:hover { background-color: #f5ece1 !important; }
+
         .row-group { display: flex; gap: 10px; }
         .row-group > div { flex: 1; }
 
-        /* TAMPILAN TOMBOL FOTO SIMPEL & ELEGAN */
-        .photo-options {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-        .photo-option-btn {
-            flex: 1;
-            padding: 12px 8px;
-            background: #78281f;
-            border: 1px solid #641e16;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 13px;
-            font-weight: bold;
-            color: white;
-            cursor: pointer;
-            margin-top: 0;
-            transition: background 0.2s;
-        }
-        .photo-option-btn:hover {
-            background: #641e16;
-        }
+        .photo-options { display: flex; gap: 10px; margin-bottom: 8px; }
+        .photo-option-btn { flex: 1; padding: 12px 8px; background: #78281f; border: 1px solid #641e16; border-radius: 6px; text-align: center; font-size: 13px; font-weight: bold; color: white; cursor: pointer; margin-top: 0; transition: background 0.2s; }
+        .photo-option-btn:hover { background: #641e16; }
 
         .pompa-detail-box { background: #fdedec; padding: 15px; border-radius: 8px; border: 1px solid #f5b7b1; margin-bottom: 15px; }
         .pompa-row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; background: #fff; padding: 10px; border-radius: 6px; border: 1px solid #fadbd8; }
@@ -97,83 +56,83 @@
         .history-header { display: flex; justify-content: space-between; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; color: #c0392b; font-size: 14px;}
         .loading-text { text-align: center; color: #7f8c8d; font-style: italic; }
 
+        /* ========================================= */
+        /* CUSTOM UI DATE & TIME PICKER (TEMA COKELAT) */
+        /* ========================================= */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 9999;
+            backdrop-filter: blur(2px);
+        }
+        .picker-modal {
+            background: #fdf6ea; border-radius: 12px; padding: 20px; width: 280px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); font-family: 'Segoe UI', sans-serif;
+            border: 1px solid #e3d2be;
+        }
+        .picker-title {
+            text-align: center; color: #7c5c41; font-size: 13px; font-weight: 700; 
+            letter-spacing: 1.5px; margin-bottom: 15px;
+        }
+        
+        /* Time Picker Specifics */
+        .time-display {
+            display: flex; justify-content: center; align-items: center; background: #3a2f2b;
+            border-radius: 10px; padding: 15px; margin-bottom: 25px; gap: 10px; color: white; font-size: 34px; font-weight: bold;
+        }
+        .time-digit {
+            padding: 5px 12px; border-radius: 8px; cursor: pointer; transition: 0.2s;
+            color: #d8cec4;
+        }
+        .time-digit.active { background: #9b7653; color: #ffffff; }
+        
+        .clock-container {
+            width: 230px; height: 230px; background: white; border-radius: 50%;
+            position: relative; margin: 0 auto; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+        .clock-number {
+            position: absolute; width: 30px; height: 30px; line-height: 30px; text-align: center;
+            border-radius: 50%; font-size: 13px; color: #4a3b32; cursor: pointer;
+            transform: translate(-50%, -50%); transition: 0.15s; font-weight: 600;
+        }
+        .clock-number:hover { background: #f0e6d8; }
+        .clock-number.selected { background: #244a3d; color: white; } /* Warna hijau gelap persis gambar */
+        
+        .clock-hand {
+            position: absolute; bottom: 50%; left: calc(50% - 1px); width: 2px; background: #9b7653;
+            transform-origin: bottom center; transition: transform 0.3s cubic-bezier(.4,2.08,.55,.44);
+            z-index: 0; pointer-events: none;
+        }
+        .clock-center-dot {
+            position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; background: #244a3d;
+            border-radius: 50%; transform: translate(-50%, -50%); z-index: 1;
+        }
+
+        /* Date Picker Specifics */
+        .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; color: #4a3b32; font-weight: bold;}
+        .calendar-nav { cursor: pointer; padding: 5px 12px; background: #eadcca; border-radius: 5px; color: #7c5c41; font-weight: bold;}
+        .calendar-nav:hover { background: #d1beaa; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+        .calendar-day-name { font-size: 11px; color: #9b7653; font-weight: bold; margin-bottom: 5px;}
+        .calendar-day { padding: 8px 0; border-radius: 50%; cursor: pointer; font-size: 13px; color: #3a2f2b; font-weight: 500;}
+        .calendar-day:hover { background: #eadcca; }
+        .calendar-day.selected { background: #244a3d; color: white; font-weight: bold; }
+        .calendar-day.empty { cursor: default; background: transparent;}
+        .calendar-day.empty:hover { background: transparent;}
+
         #printArea { display: none; }
         
-        /* 🖨️ PENGATURAN CETAK PDF TABEL FORMAL SEMPURNA (LANDSCAPE 1 HALAMAN) */
         @media print {
-            body { 
-                background: white; 
-                padding: 0; 
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            .container { display: none; } 
-            
-            #printArea { 
-                display: block; 
-                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-                color: #222222;
-                width: 100% !important;
-            }
-            
-            #printArea h2 { 
-                text-align: center; 
-                color: #641e16 !important; 
-                margin: 0 0 2px 0; 
-                font-size: 13px; 
-                font-weight: 700;
-                letter-spacing: 0.5px; 
-            }
-            #printSubtitle { 
-                text-align: center; 
-                font-style: italic; 
-                color: #555555 !important; 
-                margin: 0 0 4px 0; 
-                font-size: 9.5px; 
-            }
-            
-            #printArea table { 
-                width: 100% !important; 
-                border-collapse: collapse !important; 
-                border-spacing: 0 !important;
-                border: 1px solid #641e16 !important;
-                margin-top: 2px;
-            }
-            #printArea th { 
-                background-color: #78281f !important; 
-                color: #ffffff !important; 
-                padding: 4px 2px; 
-                font-size: 8px; 
-                text-transform: uppercase; 
-                border: 1px solid #641e16 !important; 
-                text-align: center;
-                font-weight: bold;
-                line-height: 1.2;
-            }
-            #printArea td { 
-                padding: 2px 2px; 
-                font-size: 7.5px; 
-                text-align: center; 
-                border: 1px solid #a6acaf !important;
-                vertical-align: middle;
-                line-height: 1.2;
-            }
-            #printArea tbody tr:nth-child(even) { 
-                background-color: #fcf3cf !important;
-            }
-
-            #printArea img { 
-                max-height: 20px; 
-                max-width: 100%;
-                object-fit: contain; 
-                display: block;
-                margin: auto;
-            }
-
-            @page { 
-                size: A4 landscape; 
-                margin: 5mm; 
-            }
+            body { background: white; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .container, .modal-overlay { display: none !important; } 
+            #printArea { display: block; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #222222; width: 100% !important; }
+            #printArea h2 { text-align: center; color: #641e16 !important; margin: 0 0 2px 0; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+            #printSubtitle { text-align: center; font-style: italic; color: #555555 !important; margin: 0 0 4px 0; font-size: 9.5px; }
+            #printArea table { width: 100% !important; border-collapse: collapse !important; border-spacing: 0 !important; border: 1px solid #641e16 !important; margin-top: 2px; }
+            #printArea th { background-color: #78281f !important; color: #ffffff !important; padding: 4px 2px; font-size: 8px; text-transform: uppercase; border: 1px solid #641e16 !important; text-align: center; font-weight: bold; line-height: 1.2; }
+            #printArea td { padding: 2px 2px; font-size: 7.5px; text-align: center; border: 1px solid #a6acaf !important; vertical-align: middle; line-height: 1.2; }
+            #printArea tbody tr:nth-child(even) { background-color: #fcf3cf !important; }
+            #printArea img { max-height: 20px; max-width: 100%; object-fit: contain; display: block; margin: auto; }
+            @page { size: A4 landscape; margin: 5mm; }
         }
     </style>
 </head>
@@ -186,18 +145,20 @@
         <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
     </div>
 
-    <!-- BANNER PERINGATAN BATERAI DROP (HANYA MUNCUL JIKA RUSAK/DROP) -->
-    <div id="statusAkiBanner" style="display: none; padding: 12px; margin-bottom: 20px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);"></div>
+    <!-- BANNER PERINGATAN BATERAI DROP -->
+    <div id="statusAkiBanner" style="display: none; padding: 12px; margin-bottom: 20px; border-radius: 8px; font-weight: bold; text-align: center; font-size: 13px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);"></div>
 
     <form id="formHydrant">
         <div class="row-group">
             <div class="form-group">
                 <label>Tanggal Pemeriksaan</label>
-                <input type="date" id="tanggal" required onchange="renderHistory()">
+                <!-- Input Tanggal sekarang menggunakan text & custom picker -->
+                <input type="text" id="tanggal" class="custom-picker-input" required readonly onclick="openDatePicker()">
             </div>
             <div class="form-group">
                 <label>Jam Pemeriksaan</label>
-                <input type="time" id="jam" required>
+                <!-- Input Jam sekarang menggunakan text & custom picker -->
+                <input type="text" id="jam" class="custom-picker-input" required readonly onclick="openTimePicker()">
             </div>
         </div>
 
@@ -211,14 +172,14 @@
             <div class="pompa-detail-box">
                 <div class="pompa-row">
                     <span class="pompa-name">Pompa Jockey</span>
-                    <select id="panelJockey">
+                    <select id="panelJockey" onchange="cekSemuaKondisi()">
                         <option value="Auto">Panel: Auto</option>
                         <option value="Manual">Panel: Manual</option>
                     </select>
                 </div>
                 <div class="pompa-row">
                     <span class="pompa-name">Pompa Elektrik</span>
-                    <select id="panelElektrik">
+                    <select id="panelElektrik" onchange="cekSemuaKondisi()">
                         <option value="Auto">Panel: Auto</option>
                         <option value="Manual">Panel: Manual</option>
                     </select>
@@ -226,7 +187,7 @@
                 <div class="pompa-row" style="flex-direction: column; align-items: stretch;">
                     <div style="display: flex; gap: 10px; align-items: center;">
                         <span class="pompa-name">Pompa Diesel</span>
-                        <select id="panelDiesel" style="flex:1;">
+                        <select id="panelDiesel" style="flex:1;" onchange="cekSemuaKondisi()">
                             <option value="Auto">Panel: Auto</option>
                             <option value="Manual">Panel: Manual</option>
                         </select>
@@ -237,28 +198,28 @@
                         <div class="diesel-grid">
                             <div>
                                 <label style="font-size:12px; margin-bottom:2px;">BBM</label>
-                                <select id="dieselBbm" style="padding:6px; font-size:12px;">
+                                <select id="dieselBbm" style="padding:6px; font-size:12px;" onchange="cekSemuaKondisi()">
                                     <option value="Cukup">Cukup</option>
                                     <option value="Kurang">Kurang</option>
                                 </select>
                             </div>
                             <div>
                                 <label style="font-size:12px; margin-bottom:2px;">Aki (Battery) >24v</label>
-                                <select id="dieselAki" style="padding:6px; font-size:12px;">
+                                <select id="dieselAki" style="padding:6px; font-size:12px;" onchange="updateWarnaAkiSelect(); cekSemuaKondisi();">
                                     <option value="Baik">Baik</option>
                                     <option value="Kurang / Drop">Kurang / Drop</option>
                                 </select>
                             </div>
                             <div>
                                 <label style="font-size:12px; margin-bottom:2px;">Oli Mesin</label>
-                                <select id="dieselOli" style="padding:6px; font-size:12px;">
+                                <select id="dieselOli" style="padding:6px; font-size:12px;" onchange="cekSemuaKondisi()">
                                     <option value="Normal">Normal</option>
                                     <option value="Kurang">Kurang</option>
                                 </select>
                             </div>
                             <div>
                                 <label style="font-size:12px; margin-bottom:2px;">Air Radiator</label>
-                                <select id="dieselRadiator" style="padding:6px; font-size:12px;">
+                                <select id="dieselRadiator" style="padding:6px; font-size:12px;" onchange="cekSemuaKondisi()">
                                     <option value="Penuh">Penuh</option>
                                     <option value="Kurang">Kurang</option>
                                 </select>
@@ -276,7 +237,7 @@
             </div>
             <div class="form-group">
                 <label>Posisi Kran</label>
-                <select id="posisiKran" required>
+                <select id="posisiKran" required onchange="cekSemuaKondisi()">
                     <option value="Normal Terbuka">Normal Terbuka</option>
                     <option value="Tertutup">Tertutup</option>
                 </select>
@@ -285,31 +246,25 @@
 
         <div class="form-group">
             <label>Kondisi Torn (Tandon Air)</label>
-            <select id="kondisiTorn" required>
+            <select id="kondisiTorn" required onchange="cekSemuaKondisi()">
                 <option value="Penuh">Penuh</option>
                 <option value="Berkurang">Berkurang</option>
             </select>
         </div>
 
         <div class="form-group">
-            <label>Keterangan / Kendala (Opsional)</label>
+            <label id="labelKeterangan">Keterangan / Kendala (Opsional)</label>
             <textarea id="keterangan" rows="2" placeholder="Tuliskan kendala jika ada..."></textarea>
         </div>
         
-        <!-- BAGIAN FOTO ELEGAN (INPUT BROWSER TERNIKMAT/TERSEMBUNYI) -->
         <div class="form-group">
             <label>Bukti Foto Pengecekan</label>
-            
-            <!-- Hidden inputs -->
             <input type="file" id="inputKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
             <input type="file" id="inputGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
-            
             <div class="photo-options">
                 <button type="button" class="photo-option-btn" onclick="document.getElementById('inputKamera').click()">📸 Ambil Foto Langsung</button>
                 <button type="button" class="photo-option-btn" onclick="document.getElementById('inputGaleri').click()">📁 Pilih dari Galeri</button>
             </div>
-
-            <!-- Status Foto yang Dipilih -->
             <div id="photoStatus" style="display: none; margin-top: 8px; padding: 10px; background: #eafaf1; border: 1px solid #27ae60; border-radius: 6px; font-size: 13px; color: #1e8449; align-items: center; justify-content: space-between;">
                 <span id="photoStatusText">✔️ Foto berhasil dipilih</span>
                 <span style="cursor: pointer; color: #c0392b; font-weight: bold; margin-left: 10px;" onclick="resetPhoto()">❌ Hapus Foto</span>
@@ -331,6 +286,38 @@
     </div>
 </div>
 
+<!-- ============================================== -->
+<!-- POPUP MODAL CUSTOM DATE & TIME PICKER          -->
+<!-- ============================================== -->
+<div id="timeModal" class="modal-overlay">
+    <div class="picker-modal" onclick="event.stopPropagation()">
+        <div class="picker-title">PILIH WAKTU PEMERIKSAAN</div>
+        <div class="time-display">
+            <div id="tp-hour" class="time-digit active" onclick="switchTimeMode('hour')">14</div>
+            <div>:</div>
+            <div id="tp-minute" class="time-digit" onclick="switchTimeMode('minute')">32</div>
+        </div>
+        <div class="clock-container" id="clock-container">
+            <div class="clock-hand" id="clock-hand"></div>
+            <div class="clock-center-dot"></div>
+            <div id="clock-numbers"></div>
+        </div>
+    </div>
+</div>
+
+<div id="dateModal" class="modal-overlay">
+    <div class="picker-modal" onclick="event.stopPropagation()">
+        <div class="picker-title">PILIH TANGGAL PEMERIKSAAN</div>
+        <div class="calendar-header">
+            <div class="calendar-nav" onclick="changeMonth(-1)">&#10094;</div>
+            <div id="calendar-month-year">Agustus 2024</div>
+            <div class="calendar-nav" onclick="changeMonth(1)">&#10095;</div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+    </div>
+</div>
+
+<!-- TABEL PRINT HIDDEN -->
 <div id="printArea">
     <h2>RS HERMINA SOLO</h2>
     <h2>LAPORAN PEMERIKSAAN SISTEM HYDRANT</h2>
@@ -358,14 +345,189 @@
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycby4leKbJqwcyzXleS0fBLgDC2iM1KoTF_BQCFHQnlgcHXpFNZ7l3LDkbop2y_QmTQXP/exec";
     
     let globalData = [];
-    let activeSelectedFile = null; // Menyimpan file foto terpilih
-
-    document.getElementById('tanggal').valueAsDate = new Date();
+    let activeSelectedFile = null;
     const now = new Date();
-    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+    // ==========================================
+    // LOGIKA CUSTOM DATE & TIME PICKER
+    // ==========================================
+    
+    // Default Values Setup
+    let selHour = now.getHours();
+    let selMinute = now.getMinutes();
+    let selDate = new Date(); // Current specific selected date
+    let calMonth = now.getMonth(); // Month shown in calendar
+    let calYear = now.getFullYear();
+    let timeMode = 'hour'; 
+
+    function initPickers() {
+        let yyyy = now.getFullYear();
+        let mm = String(now.getMonth() + 1).padStart(2, '0');
+        let dd = String(now.getDate()).padStart(2, '0');
+        document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('jam').value = selHour.toString().padStart(2, '0') + ':' + selMinute.toString().padStart(2, '0');
+    }
+
+    /* --- Time Picker Logic --- */
+    function openTimePicker() {
+        let val = document.getElementById('jam').value;
+        if(val) {
+            let parts = val.split(':');
+            selHour = parseInt(parts[0]);
+            selMinute = parseInt(parts[1]);
+        }
+        switchTimeMode('hour');
+        document.getElementById('timeModal').style.display = 'flex';
+    }
+
+    function switchTimeMode(mode) {
+        timeMode = mode;
+        document.getElementById('tp-hour').classList.toggle('active', mode === 'hour');
+        document.getElementById('tp-minute').classList.toggle('active', mode === 'minute');
+        updateTimeDisplay();
+        drawClock();
+    }
+
+    function updateTimeDisplay() {
+        document.getElementById('tp-hour').innerText = selHour.toString().padStart(2, '0');
+        document.getElementById('tp-minute').innerText = selMinute.toString().padStart(2, '0');
+    }
+
+    function drawClock() {
+        let container = document.getElementById('clock-numbers');
+        container.innerHTML = '';
+        let radius = 90;
+        let innerRadius = 55;
+        let cx = 115, cy = 115; // Pusat wadah 230x230
+
+        if(timeMode === 'hour') {
+            // Lingkaran luar (1-12)
+            for(let i=1; i<=12; i++) createClockNum(i, i===12 ? 0 : i, radius, cx, cy, container);
+            // Lingkaran dalam (13-00)
+            for(let i=13; i<=24; i++) {
+                let display = i===24 ? '00' : i;
+                let val = i===24 ? 0 : i;
+                createClockNum(display, val, innerRadius, cx, cy, container);
+            }
+            setHandAngle(selHour * 30, (selHour === 0 || selHour > 12) ? innerRadius : radius);
+        } else {
+            // Lingkaran menit (kelipatan 5)
+            for(let i=0; i<60; i+=5) createClockNum(i.toString().padStart(2, '0'), i, radius, cx, cy, container);
+            setHandAngle(selMinute * 6, radius);
+        }
+    }
+
+    function createClockNum(display, val, r, cx, cy, container) {
+        let angle = (val * (timeMode === 'hour' ? 30 : 6)) - 90;
+        let rad = angle * (Math.PI / 180);
+        let el = document.createElement('div');
+        el.className = 'clock-number';
+        if ((timeMode === 'hour' && val === selHour) || (timeMode === 'minute' && val === selMinute)) {
+            el.classList.add('selected');
+        }
+        el.innerText = display;
+        el.style.left = (cx + r * Math.cos(rad)) + 'px';
+        el.style.top = (cy + r * Math.sin(rad)) + 'px';
+        
+        el.onclick = function() {
+            if(timeMode === 'hour') {
+                selHour = val;
+                switchTimeMode('minute');
+            } else {
+                selMinute = val;
+                document.getElementById('jam').value = selHour.toString().padStart(2, '0') + ':' + selMinute.toString().padStart(2, '0');
+                closeModals(); // Auto-close setelah memilih menit! (Tanpa tombol OK)
+            }
+        };
+        container.appendChild(el);
+    }
+
+    function setHandAngle(deg, length) {
+        let hand = document.getElementById('clock-hand');
+        hand.style.height = length + 'px';
+        hand.style.transform = `rotate(${deg}deg)`;
+    }
+
+    /* --- Date Picker Logic --- */
+    const bulanIndo = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    
+    function openDatePicker() {
+        let val = document.getElementById('tanggal').value;
+        if(val) {
+            let d = new Date(val);
+            if(!isNaN(d.getTime())) {
+                selDate = d; calMonth = d.getMonth(); calYear = d.getFullYear();
+            }
+        }
+        renderCalendar();
+        document.getElementById('dateModal').style.display = 'flex';
+    }
+
+    function renderCalendar() {
+        document.getElementById('calendar-month-year').innerText = `${bulanIndo[calMonth]} ${calYear}`;
+        let grid = document.getElementById('calendar-grid');
+        grid.innerHTML = '';
+        
+        ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].forEach(d => {
+            let el = document.createElement('div');
+            el.className = 'calendar-day-name'; el.innerText = d;
+            grid.appendChild(el);
+        });
+
+        let firstDay = new Date(calYear, calMonth, 1).getDay();
+        let daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+        for(let i=0; i<firstDay; i++) {
+            let el = document.createElement('div'); el.className = 'calendar-day empty'; grid.appendChild(el);
+        }
+
+        for(let i=1; i<=daysInMonth; i++) {
+            let el = document.createElement('div');
+            el.className = 'calendar-day';
+            el.innerText = i;
+            
+            if(selDate.getDate() === i && selDate.getMonth() === calMonth && selDate.getFullYear() === calYear) {
+                el.classList.add('selected');
+            }
+
+            el.onclick = function() {
+                selDate = new Date(calYear, calMonth, i);
+                let yyyy = calYear;
+                let mm = String(calMonth + 1).padStart(2, '0');
+                let dd = String(i).padStart(2, '0');
+                document.getElementById('tanggal').value = `${yyyy}-${mm}-${dd}`;
+                closeModals(); // Auto-close setelah pilih tanggal! (Tanpa tombol OK)
+                renderHistory(); // Refresh riwayat
+            };
+            grid.appendChild(el);
+        }
+    }
+
+    function changeMonth(dir) {
+        calMonth += dir;
+        if(calMonth > 11) { calMonth = 0; calYear++; }
+        if(calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+    }
+
+    function closeModals() {
+        document.getElementById('timeModal').style.display = 'none';
+        document.getElementById('dateModal').style.display = 'none';
+    }
+
+    // Klik di luar popup untuk menutup
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('timeModal') || event.target == document.getElementById('dateModal')) {
+            closeModals();
+        }
+    }
+
+
+    // ==========================================
+    // LOGIKA BAWAAN HYDRANT (TIDAK ADA YANG DIHAPUS)
+    // ==========================================
     document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
 
-    // FUNGSI PENANGANAN FOTO BARU
     function handleFileSelect(input) {
         if (input.files && input.files[0]) {
             activeSelectedFile = input.files[0];
@@ -443,6 +605,35 @@
             });
     }
 
+    function cekSemuaKondisi() {
+        const jocky = document.getElementById('panelJockey').value;
+        const elektrik = document.getElementById('panelElektrik').value;
+        const diesel = document.getElementById('panelDiesel').value;
+        const bbm = document.getElementById('dieselBbm').value;
+        const aki = document.getElementById('dieselAki').value;
+        const oli = document.getElementById('dieselOli').value;
+        const radiator = document.getElementById('dieselRadiator').value;
+        const kran = document.getElementById('posisiKran').value;
+        const torn = document.getElementById('kondisiTorn').value;
+
+        const keterangan = document.getElementById('keterangan');
+        const labelKeterangan = document.getElementById('labelKeterangan');
+
+        const adaMasalah = (
+            jocky === 'Manual' || elektrik === 'Manual' || diesel === 'Manual' ||
+            bbm === 'Kurang' || aki === 'Kurang / Drop' || oli === 'Kurang' ||
+            radiator === 'Kurang' || kran === 'Tertutup' || torn === 'Berkurang'
+        );
+
+        if (adaMasalah) {
+            keterangan.required = true;
+            labelKeterangan.innerHTML = 'Keterangan / Kendala <span style="color:red;">(Wajib Diisi karena ada status bermasalah!)</span>';
+        } else {
+            keterangan.required = false;
+            labelKeterangan.innerHTML = 'Keterangan / Kendala (Opsional)';
+        }
+    }
+
     function cekStatusAkiTerbaru() {
         if (!globalData || globalData.length === 0) return;
         
@@ -454,15 +645,48 @@
         
         let dataTerbaru = semuaDataSort[0];
         let banner = document.getElementById('statusAkiBanner');
+        let selectAki = document.getElementById('dieselAki');
         
         if (dataTerbaru.dieselAki === 'Kurang / Drop') {
+            selectAki.value = 'Kurang / Drop';
             banner.style.display = 'block';
             banner.style.backgroundColor = '#fadbd8';
             banner.style.color = '#c0392b';
             banner.style.border = '2px solid #e74c3c';
-            banner.innerHTML = '⚠️ PERINGATAN: STATUS BATERAI (AKI) SAAT INI DROP / RUSAK!<br><span style="font-size:12px; font-weight:normal;">Harap segera lakukan perbaikan/penggantian.</span>';
+
+            let tglDrop = formatTglSimpel(dataTerbaru.tanggal);
+            let ketDrop = dataTerbaru.keterangan ? dataTerbaru.keterangan : 'Tidak ada catatan tambahan saat dilaporkan drop.';
+
+            banner.innerHTML = `
+                ⚠️ <b>PERINGATAN: STATUS BATERAI (AKI) SAAT INI DROP / RUSAK!</b><br>
+                <div style="font-size:12px; font-weight:normal; margin-top:4px;">
+                    📌 <b>Tanggal Laporan Drop:</b> ${tglDrop}<br>
+                    📝 <b>Catatan Kendala:</b> ${ketDrop}
+                </div>
+                <div style="font-size:11px; font-weight:normal; font-style:italic; margin-top:4px; color:#78281f;">
+                    *Sistem otomatis memilih 'Kurang / Drop'. Jika aki sudah diganti/diperbaiki hari ini, silakan ubah pilihan menjadi 'Baik'.
+                </div>
+            `;
         } else {
+            selectAki.value = 'Baik';
             banner.style.display = 'none';
+            banner.innerHTML = '';
+        }
+
+        updateWarnaAkiSelect();
+        cekSemuaKondisi(); 
+    }
+
+    function updateWarnaAkiSelect() {
+        let selectAki = document.getElementById('dieselAki');
+        if (selectAki.value === 'Kurang / Drop') {
+            selectAki.style.backgroundColor = '#fadbd8';
+            selectAki.style.color = '#c0392b';
+            selectAki.style.fontWeight = 'bold';
+        } else {
+            selectAki.style.backgroundColor = '#d5f5e3';
+            selectAki.style.color = '#1e8449';
+            selectAki.style.fontWeight = 'bold';
         }
     }
 
@@ -471,7 +695,6 @@
         container.innerHTML = '';
         
         let selectedBulan = document.getElementById('filterBulan').value;
-        
         let dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(selectedBulan));
         let totalDicekBulanIni = dataBulanIni.length;
 
@@ -499,19 +722,14 @@
             let jamSimpel = formatJamSimpel(item.jam);
 
             let akiStyle = "";
-            if (item.dieselAki === 'Kurang / Drop') {
-                akiStyle = "color: #c0392b; font-weight: bold; background: #fadbd8; padding: 2px 5px; border-radius: 4px;";
-            } else if (item.dieselAki === 'Baik') {
-                akiStyle = "color: #27ae60; font-weight: bold; background: #d5f5e3; padding: 2px 5px; border-radius: 4px;";
-            }
+            if (item.dieselAki === 'Kurang / Drop') akiStyle = "color: #c0392b; font-weight: bold; background: #fadbd8; padding: 2px 5px; border-radius: 4px;";
+            else if (item.dieselAki === 'Baik') akiStyle = "color: #27ae60; font-weight: bold; background: #d5f5e3; padding: 2px 5px; border-radius: 4px;";
+            
             let akiText = item.dieselAki ? `<span style="${akiStyle}">${item.dieselAki}</span>` : '-';
 
             let ketBoxStyle = "color: #c0392b; background: #fadbd8;";
-            if (item.dieselAki === 'Baik') {
-                ketBoxStyle = "color: #1e8449; background: #d5f5e3; border: 1px solid #a9dfbf;";
-            } else if (item.dieselAki === 'Kurang / Drop') {
-                ketBoxStyle = "color: #c0392b; background: #fadbd8; border: 1px solid #f5b7b1;";
-            }
+            if (item.dieselAki === 'Baik') ketBoxStyle = "color: #1e8449; background: #d5f5e3; border: 1px solid #a9dfbf;";
+            else if (item.dieselAki === 'Kurang / Drop') ketBoxStyle = "color: #c0392b; background: #fadbd8; border: 1px solid #f5b7b1;";
 
             container.innerHTML += `
                 <div class="history-card">
@@ -536,16 +754,11 @@
 
     document.getElementById('formHydrant').addEventListener('submit', function(e) {
         e.preventDefault();
-        
         const btn = document.getElementById('btnSubmit');
         
-        if (!activeSelectedFile) {
-            alert('Harap masukkan bukti foto pengecekan terlebih dahulu!');
-            return;
-        }
+        if (!activeSelectedFile) { alert('Harap masukkan bukti foto pengecekan terlebih dahulu!'); return; }
 
-        btn.innerText = "⏳ Sedang mengirim...";
-        btn.disabled = true;
+        btn.innerText = "⏳ Sedang mengirim..."; btn.disabled = true;
 
         getBase64Image(activeSelectedFile, function(base64Foto) {
             const data = {
@@ -566,26 +779,21 @@
                 foto: base64Foto
             };
 
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: JSON.stringify(data)
-            })
+            fetch(URL_GOOGLE_SCRIPT, { method: 'POST', mode: 'no-cors', body: JSON.stringify(data) })
             .then(() => {
                 alert('Berhasil! Data Pengecekan Hydrant tersimpan.');
                 document.getElementById('formHydrant').reset();
-                document.getElementById('tanggal').valueAsDate = new Date();
+                initPickers(); // Kembalikan jam & tanggal ke hari ini
                 resetPhoto();
-                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant";
-                btn.disabled = false;
+                cekSemuaKondisi(); 
                 
+                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant"; btn.disabled = false;
                 document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
                 setTimeout(loadDataFromServer, 2000); 
             })
             .catch(error => {
                 alert('Gagal mengirim data. Pastikan ada sinyal internet.');
-                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant";
-                btn.disabled = false;
+                btn.innerText = "🚀 Simpan Data Pengecekan Hydrant"; btn.disabled = false;
             });
         });
     });
@@ -596,76 +804,46 @@
         
         const [tahun, bulan] = filterBulan.split('-');
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
-        
         const jumlahHariDalamBulan = new Date(tahun, bulan, 0).getDate();
         let filteredData = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
         
         document.getElementById('printSubtitle').innerText = `Periode Bulan: ${namaBulan}`;
-
         const tbody = document.getElementById('printTableBody');
         tbody.innerHTML = '';
 
         for (let hari = 1; hari <= jumlahHariDalamBulan; hari++) {
             let hariStr = hari.toString().padStart(2, '0');
-            
             let tanggalDatabase = `${tahun}-${bulan}-${hariStr}`;
             let tanggalTampil = `${hariStr}/${bulan}/${tahun}`;
-            
             let dataHariIni = filteredData.filter(item => item.tanggal.startsWith(tanggalDatabase));
             
             if (dataHariIni.length > 0) {
                 dataHariIni.forEach(item => {
                     let jamSimpel = formatJamSimpel(item.jam);
-                    
                     let pdfAki = item.dieselAki || '-';
-                    if (item.dieselAki === 'Kurang / Drop') {
-                        pdfAki = `<span style="color: #c0392b; font-weight: bold;">${item.dieselAki}</span>`;
-                    } else if (item.dieselAki === 'Baik') {
-                        pdfAki = `<span style="color: #27ae60; font-weight: bold;">${item.dieselAki}</span>`;
-                    }
+                    if (item.dieselAki === 'Kurang / Drop') pdfAki = `<span style="color: #c0392b; font-weight: bold;">${item.dieselAki}</span>`;
+                    else if (item.dieselAki === 'Baik') pdfAki = `<span style="color: #27ae60; font-weight: bold;">${item.dieselAki}</span>`;
 
                     let dieselInfo = `Panel:${item.panelDiesel || '-'} | BBM:${item.dieselBbm || '-'} | Aki:${pdfAki} | Oli:${item.dieselOli || '-'} | Rad:${item.dieselRadiator || '-'}`;
                     let imgTag = (item.foto && item.foto.length > 20) ? `<img src="${item.foto}">` : '';
                     
-                    let row = `
-                        <tr>
-                            <td>${tanggalTampil}<br>${jamSimpel}</td>
-                            <td>${item.teknisi || '-'}</td>
-                            <td>${item.panelJockey}</td>
-                            <td>${item.panelElektrik}</td>
-                            <td style="font-size: 7.5px; text-align: left; padding-left: 4px;">${dieselInfo}</td>
-                            <td>${item.tekananAir} Bar</td>
-                            <td>${item.posisiKran}</td>
-                            <td>${item.kondisiTorn}</td>
-                            <td>${item.keterangan || '-'}</td>
-                            <td>${imgTag}</td>
-                        </tr>
-                    `;
+                    let row = `<tr>
+                        <td>${tanggalTampil}<br>${jamSimpel}</td><td>${item.teknisi || '-'}</td><td>${item.panelJockey}</td>
+                        <td>${item.panelElektrik}</td><td style="font-size: 7.5px; text-align: left; padding-left: 4px;">${dieselInfo}</td>
+                        <td>${item.tekananAir} Bar</td><td>${item.posisiKran}</td><td>${item.kondisiTorn}</td>
+                        <td>${item.keterangan || '-'}</td><td>${imgTag}</td>
+                    </tr>`;
                     tbody.innerHTML += row;
                 });
             } else {
-                let row = `
-                    <tr>
-                        <td>${tanggalTampil}</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                    </tr>
-                `;
+                let row = `<tr><td>${tanggalTampil}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
                 tbody.innerHTML += row;
             }
         }
-
         window.print();
     }
 
-    window.onload = loadDataFromServer;
+    window.onload = () => { initPickers(); loadDataFromServer(); };
 </script>
 </body>
 </html>
